@@ -1,0 +1,43 @@
+services:
+  - type: web
+    name: urbangrowlyst
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: main
+    # Next.js emits a self-contained server bundle at .next/standalone.
+    # Copy the static assets + public folder into it so we can run the
+    # production server directly (avoids `next start`'s standalone warning).
+    buildCommand: npm ci && npm run build && cp -r public .next/standalone/ && cp -r .next/static .next/standalone/.next/
+    startCommand: node .next/standalone/server.js
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: HOSTNAME
+        value: 0.0.0.0
+      - key: NEXT_PUBLIC_APP_LOCALE
+        value: en
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      # Render's edge proxy appends the real client IP to X-Forwarded-For.
+      - key: TRUSTED_CLIENT_IP_HEADER
+        value: x-forwarded-for
+      # Public Supabase config (inlined into the client bundle at build time).
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        sync: false
+      # Server-only secrets (used at runtime, never baked into the client).
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: ENCRYPTION_KEY
+        sync: false
+      - key: META_APP_SECRET
+        sync: false
+      # Protects GET /api/automations/cron and GET /api/flows/cron.
+      # Render generates a 256-bit value; copy it from the service's
+      # Environment tab into your external cron pinger's x-cron-secret header.
+      - key: AUTOMATION_CRON_SECRET
+        generateValue: true

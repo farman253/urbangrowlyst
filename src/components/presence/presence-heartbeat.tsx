@@ -6,6 +6,10 @@ import { createClient } from "@/lib/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { HEARTBEAT_MS, IDLE_AFTER_MS, type StoredPresence } from "@/lib/presence";
 
+function isTransientNetworkError(message: string): boolean {
+  return /NetworkError|Failed to fetch|Load failed|fetch failed/i.test(message);
+}
+
 /**
  * PresenceHeartbeat — headless. Mount ONCE per signed-in dashboard tab
  * (in the dashboard shell, below the auth gate). Reports this tab's
@@ -50,19 +54,39 @@ export function PresenceHeartbeat() {
 
     const beat = async () => {
       if (cancelled) return;
+      // Nothing to report while the browser is offline — the `online`
+      // listener below will beat again as soon as connectivity returns.
+      if (typeof navigator !== "undefined" && navigator.onLine === false) return;
       // Coalesce bursts: a tab refocus fires visibilitychange AND focus
       // together, so skip a beat within 1s of the last to avoid two RPCs
       // in the same frame. The 30s interval is never affected.
       const t = Date.now();
       if (t - lastBeatAt < 1_000) return;
       lastBeatAt = t;
-      const { error } = await supabase.rpc("touch_presence", {
-        p_status: currentStatus(),
-      });
-      if (error && !cancelled) {
+
+      let lastError: string | null = null;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        if (cancelled) return;
+        try {
+          const { error } = await supabase.rpc("touch_presence", {
+            p_status: currentStatus(),
+          });
+          if (!error) return;
+          lastError = error.message;
+        } catch (err) {
+          lastError = err instanceof Error ? err.message : String(err);
+        }
+        // Transient network failures (offline blip, aborted fetch when a
+        // tab unloads) get one quick retry and are not logged as errors.
+        if (!isTransientNetworkError(lastError)) break;
+        if (attempt === 0) {
+          await new Promise((resolve) => setTimeout(resolve, 1_500));
+        }
+      }
+      if (!cancelled && lastError && !isTransientNetworkError(lastError)) {
         // Non-fatal: presence is best-effort. Log once per failure so a
         // misconfigured RPC is visible without spamming.
-        console.error("[PresenceHeartbeat] touch_presence failed:", error.message);
+        console.error("[PresenceHeartbeat] touch_presence failed:", lastError);
       }
     };
 
@@ -86,6 +110,7 @@ export function PresenceHeartbeat() {
     };
     document.addEventListener("visibilitychange", onReturn);
     window.addEventListener("focus", onReturn);
+    window.addEventListener("online", onReturn);
 
     void beat();
     const interval = setInterval(() => void beat(), HEARTBEAT_MS);
@@ -98,6 +123,7 @@ export function PresenceHeartbeat() {
       );
       document.removeEventListener("visibilitychange", onReturn);
       window.removeEventListener("focus", onReturn);
+      window.removeEventListener("online", onReturn);
     };
   }, [accountId]);
 

@@ -43,6 +43,8 @@ interface AccountSummary {
   /** Default deal currency (ISO-4217). NOT NULL DEFAULT 'USD' in the
    *  DB (migration 021); narrowed to DEFAULT_CURRENCY when absent. */
   default_currency: string;
+  /** Set when the platform admin suspends this workspace (migration 075). */
+  suspended_at: string | null;
 }
 
 /**
@@ -130,6 +132,11 @@ interface AuthContextValue {
   canEditSettings: boolean;
   /** True if the caller can send messages and edit operational data (agent+). */
   canSendMessages: boolean;
+  /** True if this auth user is allow-listed in `platform_admins`
+   *  (app-owner console, cross-account). Independent of account role. */
+  isPlatformAdmin: boolean;
+  /** Resolving the platform-admin allow-list for the signed-in user. */
+  platformAdminLoading: boolean;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -172,6 +179,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // settles later. Callers that gate on `profile.*` need to know which
   // window they're in — see the type doc above.
   const [profileLoading, setProfileLoading] = useState(true);
+  const [isPlatformAdmin, setIsPlatformAdmin] = useState(false);
+  const [platformAdminLoading, setPlatformAdminLoading] = useState(true);
 
   // Tracks the user ID we've successfully initiated/completed fetching
   // a profile for. This prevents redundant re-fetches and toggling
@@ -239,7 +248,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             .from("accounts")
             // default_currency added in migration 021; narrowed to the
             // USD fallback below for older schemas where it reads null.
-            .select("id, name, default_currency")
+            // suspended_at added in migration 075; null on older schemas.
+            .select("id, name, default_currency, suspended_at")
             .eq("id", data.account_id)
             .maybeSingle();
           if (accountErr) {
@@ -254,6 +264,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
               id: account.id,
               name: account.name,
               default_currency: account.default_currency ?? DEFAULT_CURRENCY,
+              suspended_at: account.suspended_at ?? null,
             };
           }
         }
@@ -367,6 +378,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         lastFetchedUserIdRef.current = null;
         setProfile(null);
         setAccount(null);
+        setIsPlatformAdmin(false);
+        setPlatformAdminLoading(false);
         setProfileLoading(false);
       }
 
@@ -380,12 +393,41 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, [fetchProfile]);
 
+  // Platform-admin allow-list lives in a service-role-only table, so
+  // resolve it via a tiny authenticated endpoint once per signed-in user.
+  const activeUserId = user?.id ?? null;
+  useEffect(() => {
+    if (!activeUserId) {
+      setIsPlatformAdmin(false);
+      setPlatformAdminLoading(false);
+      return;
+    }
+    let cancelled = false;
+    setPlatformAdminLoading(true);
+    fetch("/api/platform/me", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : { is_platform_admin: false }))
+      .then((data: { is_platform_admin?: boolean }) => {
+        if (!cancelled) setIsPlatformAdmin(Boolean(data?.is_platform_admin));
+      })
+      .catch(() => {
+        if (!cancelled) setIsPlatformAdmin(false);
+      })
+      .finally(() => {
+        if (!cancelled) setPlatformAdminLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeUserId]);
+
   const signOut = useCallback(async () => {
     const supabase = createClient();
     await supabase.auth.signOut();
     setUser(null);
     setProfile(null);
     setAccount(null);
+    setIsPlatformAdmin(false);
+    setPlatformAdminLoading(false);
     window.location.href = "/login";
   }, []);
 
@@ -438,6 +480,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         defaultCurrency: account?.default_currency ?? DEFAULT_CURRENCY,
         accountStatus,
         accountStatusDetail: statusDetail,
+        isPlatformAdmin,
+        platformAdminLoading,
         ...derived,
       }}
     >
@@ -481,6 +525,8 @@ export function useAuth(): AuthContextValue {
       canManageMembers: false,
       canEditSettings: false,
       canSendMessages: false,
+      isPlatformAdmin: false,
+      platformAdminLoading: false,
     };
   }
   return ctx;

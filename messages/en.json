@@ -17,7 +17,7 @@
     "linkInvalid": "That link couldn’t be used to sign you in. If you were confirming your email, it may already be verified — just sign in below. For a password reset, request a new link and open it in the same browser you requested it from."
   },
   "Sidebar": {
-    "title": "CRM Template for WhatsApp",
+    "title": "UrbanGrowlyst",
     "primaryNav": "Primary",
     "dashboard": "Dashboard",
     "inbox": "Inbox",
@@ -41,7 +41,9 @@
     "defaultAvatar": "Avatar",
     "menuProfile": "Profile",
     "menuSettings": "Settings",
-    "menuSignOut": "Sign out"
+    "menuSignOut": "Sign out",
+    "admin": "Admin Dashboard",
+    "platform": "Platform Admin"
   },
   "Header": {
     "dashboard": "Dashboard",
@@ -58,7 +60,204 @@
     "defaultAvatar": "Avatar",
     "menuProfile": "Profile",
     "menuSettings": "Settings",
-    "menuSignOut": "Sign out"
+    "menuSignOut": "Sign out",
+    "admin": "Admin Dashboard",
+    "platform": "Platform Admin"
+  },
+  "Admin": {
+    "title": "Admin Dashboard",
+    "description": "Manage your UrbanGrowlyst workspace — team access, AI assistant, WhatsApp and business data in one place.",
+    "tabs": {
+      "overview": "Overview",
+      "team": "Team & access",
+      "ai": "AI assistant",
+      "usage": "AI usage"
+    },
+    "access": {
+      "loading": "Checking your permissions…",
+      "deniedTitle": "Admin access required",
+      "deniedDesc": "Only workspace owners and admins can open the Admin Dashboard.",
+      "yourRole": "Signed in as {role}",
+      "backToDashboard": "Back to dashboard"
+    },
+    "overview": {
+      "loadFailed": "Some workspace data couldn't be loaded.",
+      "retry": "Retry",
+      "stats": {
+        "members": "Team members",
+        "contacts": "Contacts",
+        "conversations": "Conversations",
+        "messages": "Messages",
+        "openDeals": "Open deals",
+        "openDealsValue": "{value} pipeline value",
+        "noValue": "No open deals yet",
+        "knowledgeDocs": "Knowledge base",
+        "knowledgeDocsHint": "Saved documents"
+      },
+      "status": {
+        "title": "System status",
+        "description": "Live status of your customer channels and AI assistant.",
+        "whatsapp": "WhatsApp",
+        "whatsappConnected": "Connected",
+        "whatsappNotConnected": "Not connected",
+        "whatsappNotConfigured": "Not set up yet",
+        "manage": "Manage",
+        "aiAssistant": "AI assistant",
+        "aiActive": "Active",
+        "aiPaused": "Paused",
+        "aiNotConfigured": "Not configured",
+        "autoReply": "Auto-reply",
+        "autoReplyOn": "On",
+        "autoReplyOff": "Off",
+        "needsKey": "Add an API key in AI setup to control the assistant.",
+        "model": "Model",
+        "knowledgeBase": "Knowledge base",
+        "knowledgeDocs": "{count, plural, =1 {1 document} other {# documents}}",
+        "openAiSetup": "Open AI setup",
+        "settingsSaved": "AI settings updated",
+        "settingsSaveFailed": "Couldn't save AI settings."
+      },
+      "workspace": {
+        "title": "Workspace",
+        "description": "Rename the account shown across the app.",
+        "nameLabel": "Workspace name",
+        "namePlaceholder": "e.g. UrbanGrowlyst",
+        "save": "Save name",
+        "saving": "Saving…",
+        "saved": "Workspace name updated",
+        "saveFailed": "Couldn't update the workspace name.",
+        "nameRequired": "Workspace name can't be empty.",
+        "quickNoteTitle": "Need to manage people?",
+        "quickNoteDesc": "Invite teammates, change roles, remove members and review pending invitations in the Team & access tab.",
+        "manageTeam": "Open team & access"
+      },
+      "shortcuts": {
+        "title": "Quick controls",
+        "description": "Jump straight to the settings you manage most.",
+        "aiSetup": "AI assistant setup",
+        "aiSetupDesc": "Prompt, model, key and knowledge base",
+        "whatsapp": "WhatsApp connection",
+        "whatsappDesc": "Business number, tokens and health",
+        "team": "Team & roles",
+        "teamDesc": "Invite people and manage access",
+        "pipelines": "Pipelines",
+        "pipelinesDesc": "Track orders and deals",
+        "templates": "Message templates",
+        "templatesDesc": "Approved WhatsApp templates",
+        "broadcasts": "Broadcasts",
+        "broadcastsDesc": "Send bulk updates to customers",
+        "automations": "Automations",
+        "automationsDesc": "Trigger workflows on events",
+        "apiKeys": "API keys",
+        "apiKeysDesc": "Connect external tools and scripts",
+        "appearance": "Appearance",
+        "appearanceDesc": "Theme, accent and display mode",
+        "flows": "Flows",
+        "flowsDesc": "Build multi-step WhatsApp journeys"
+      }
+    }
+  },
+  "Platform": {
+    "title": "Platform Admin",
+    "description": "Manage every client workspace on UrbanGrowlyst — monitor activity, control access and delegate platform access.",
+    "tabs": {
+      "workspaces": "Client workspaces",
+      "admins": "Platform admins"
+    },
+    "access": {
+      "loading": "Checking platform access…",
+      "deniedTitle": "Platform access required",
+      "deniedDesc": "This area is restricted to allow-listed UrbanGrowlyst platform administrators.",
+      "backToDashboard": "Back to dashboard",
+      "openAdmin": "Open admin dashboard"
+    },
+    "common": {
+      "refresh": "Refresh",
+      "cancel": "Cancel",
+      "close": "Close",
+      "search": "Search workspaces",
+      "retry": "Retry"
+    },
+    "accounts": {
+      "loadFailed": "Couldn't load client workspaces.",
+      "summaryTotal": "Total workspaces",
+      "summaryActive": "Active",
+      "summarySuspended": "Suspended",
+      "summaryContacts": "Total contacts",
+      "searchPlaceholder": "Search by workspace or owner email…",
+      "filterAll": "All",
+      "filterActive": "Active",
+      "filterSuspended": "Suspended",
+      "emptyTitle": "No workspaces found",
+      "emptyDesc": "Try a different search or filter.",
+      "statusActive": "Active",
+      "statusSuspended": "Suspended",
+      "owner": "Owner",
+      "created": "Created {date}",
+      "lastActivity": "Last activity {date}",
+      "lastActivityLabel": "Last activity",
+      "never": "No activity yet",
+      "members": "Members",
+      "contacts": "Contacts",
+      "conversations": "Conversations",
+      "messages": "Messages",
+      "openDeals": "Open deals",
+      "ai": "AI assistant",
+      "aiActive": "AI active",
+      "aiPaused": "AI paused",
+      "aiOff": "AI not set up",
+      "whatsapp": "WhatsApp",
+      "whatsappConnected": "WhatsApp connected",
+      "whatsappDisconnected": "WhatsApp not connected",
+      "details": "Details",
+      "suspend": "Suspend",
+      "activate": "Activate",
+      "suspendTitle": "Suspend {name}?",
+      "suspendDesc": "Every member of this workspace will be locked out — the database blocks all of its data until you reactivate it.",
+      "suspendConfirm": "Suspend workspace",
+      "suspending": "Suspending…",
+      "suspendSuccess": "Workspace suspended",
+      "activateSuccess": "Workspace reactivated",
+      "actionFailed": "Couldn't update the workspace.",
+      "detailDesc": "Usage, channel status and support controls for this client.",
+      "renameLabel": "Workspace name",
+      "renameSave": "Rename",
+      "renaming": "Renaming…",
+      "renameSuccess": "Workspace renamed",
+      "renameFailed": "Couldn't rename the workspace.",
+      "renameRequired": "Workspace name can't be empty.",
+      "noValue": "No open deal value",
+      "pipelineValue": "{value} pipeline value",
+      "model": "Model",
+      "autoReply": "Auto-reply",
+      "on": "On",
+      "off": "Off",
+      "notConfigured": "Not configured",
+      "phoneNumberId": "Phone number ID",
+      "accountId": "Workspace ID"
+    },
+    "admins": {
+      "loadFailed": "Couldn't load platform admins.",
+      "description": "Platform admins can see and control every client workspace, including suspending access. Keep this list small.",
+      "addTitle": "Add a platform admin",
+      "addDesc": "Enter the email of an existing UrbanGrowlyst user. They must already have an account.",
+      "emailLabel": "User email",
+      "emailPlaceholder": "owner@example.com",
+      "add": "Add admin",
+      "adding": "Adding…",
+      "addSuccess": "Platform admin added",
+      "addFailed": "Couldn't add that user.",
+      "remove": "Remove",
+      "removing": "Removing…",
+      "removeTitle": "Remove platform admin?",
+      "removeDesc": "{email} will lose access to the Platform Admin console. Their own workspace is not affected.",
+      "removeConfirm": "Remove access",
+      "removeSuccess": "Platform admin removed",
+      "removeFailed": "Couldn't remove that admin.",
+      "empty": "No platform admins found.",
+      "joined": "Added {date}",
+      "you": "You"
+    }
   },
   "ModeToggle": {
     "switchMode": "Switch to {mode} mode"
@@ -1721,7 +1920,7 @@
       "done": "Done",
       "dialogTitle": "Invite a teammate",
       "networkError": "Could not reach the server. Try again?",
-      "fallbackAccountName": "our wacrm account",
+      "fallbackAccountName": "our UrbanGrowlyst account",
       "dialogDesc": "Generate a one-time invite link. Share it via WhatsApp, Slack, or any channel you like — no email service required.",
       "roleLabel": "Role",
       "validForLabel": "Link valid for",
@@ -1738,7 +1937,7 @@
       "labelTooLong": "Label must be {max} characters or fewer",
       "copied": "Invite link copied",
       "clipboardBlocked": "Clipboard blocked — copy the link manually",
-      "whatsappMessage": "Join {accountName} on wacrm using this link (valid for {expiresInDays} days): {url}",
+      "whatsappMessage": "Join {accountName} on UrbanGrowlyst using this link (valid for {expiresInDays} days): {url}",
       "createFailed": "Failed to create invitation"
     },
     "tagsAndFields": {
@@ -1859,8 +2058,8 @@
       "saveResubmit": "Save & Resubmit",
       "submitApproval": "Submit for Approval",
       "deleteDialogTitle": "Delete template?",
-      "deleteMetaDesc": "\"{name}\" will be deleted from Meta and from wacrm. Active broadcasts using this template will start failing on their next send. This can't be undone.",
-      "deleteLocalDesc": "\"{name}\" will be deleted from wacrm. It was never submitted to Meta, so no remote cleanup is needed.",
+      "deleteMetaDesc": "\"{name}\" will be deleted from Meta and from UrbanGrowlyst. Active broadcasts using this template will start failing on their next send. This can't be undone.",
+      "deleteLocalDesc": "\"{name}\" will be deleted from UrbanGrowlyst. It was never submitted to Meta, so no remote cleanup is needed.",
       "deleting": "Deleting…",
       "delete": "Delete",
       "toastLoadFailed": "Failed to load templates",
@@ -1912,7 +2111,7 @@
       "notConnected": "Not Connected",
       "connectedDesc": "Your access token authenticates with Meta. See Registration status below for whether webhooks are actually wired.",
       "notConnectedDesc": "Configure your Meta API credentials below to connect your WhatsApp Business account.",
-      "registered": "Registered — Meta will deliver events to wacrm",
+      "registered": "Registered — Meta will deliver events to UrbanGrowlyst",
       "notRegistered": "Not registered — Meta will not deliver events",
       "verifyWithMeta": "Verify with Meta",
       "subscribedSince": "Subscribed since {date}. Click Verify with Meta if events stop arriving.",
@@ -1937,7 +2136,7 @@
       "twoStepPin": "Two-step verification PIN",
       "optional": "(optional)",
       "pinPlaceholder": "6-digit PIN from Meta WhatsApp Manager",
-      "pinHint": "Needed only to wire inbound messages for a production number. Set it in Meta Business Manager → WhatsApp Accounts → Phone Numbers → Two-step verification, then paste it here so wacrm can subscribe the number — otherwise Meta routes inbound events to whichever app last claimed it (the symptom that hits second numbers under a shared WABA). Meta test numbers have no PIN and are pre-registered — leave this blank for them. Leaving it blank also keeps an existing registration untouched.",
+      "pinHint": "Needed only to wire inbound messages for a production number. Set it in Meta Business Manager → WhatsApp Accounts → Phone Numbers → Two-step verification, then paste it here so UrbanGrowlyst can subscribe the number — otherwise Meta routes inbound events to whichever app last claimed it (the symptom that hits second numbers under a shared WABA). Meta test numbers have no PIN and are pre-registered — leave this blank for them. Leaving it blank also keeps an existing registration untouched.",
       "webhookTitle": "Webhook Configuration",
       "webhookDesc": "Use this URL as your webhook callback in the Meta App Dashboard.",
       "webhookUrl": "Webhook Callback URL",
@@ -2211,7 +2410,7 @@
     },
     "aiConfig": {
       "title": "Agent setup",
-      "description": "Bring your own OpenAI, Anthropic, or OpenAI-compatible API key. wacrm calls the provider directly with your key — no per-seat AI fees, and your data stays yours. This powers AI-drafted replies in the inbox, the auto-reply bot, and the Playground.",
+      "description": "Bring your own OpenAI, Anthropic, or OpenAI-compatible API key. UrbanGrowlyst calls the provider directly with your key — no per-seat AI fees, and your data stays yours. This powers AI-drafted replies in the inbox, the auto-reply bot, and the Playground.",
       "adminOnlyConfig": "Only admins and owners can change the AI configuration.",
       "loadFailed": "Failed to load AI configuration",
       "providerAndKey": "Provider & key",
@@ -2314,7 +2513,7 @@
     "titleJoin": "Create account & join",
     "title": "Create account",
     "descJoin": "Verify your email, then accept the invitation to join your team.",
-    "desc": "Get started with CRM Template for WhatsApp",
+    "desc": "Get started with UrbanGrowlyst",
     "fullNameLabel": "Full name",
     "fullNamePlaceholder": "John Doe",
     "emailLabel": "Email",
@@ -2473,7 +2672,10 @@
     "defaultListButton": "Menu"
   },
   "DashboardShell": {
-    "loading": "Loading..."
+    "loading": "Loading...",
+    "suspendedTitle": "Workspace suspended",
+    "suspendedDesc": "This workspace has been suspended by the platform administrator. Contact support to restore access.",
+    "suspendedSignOut": "Sign out"
   },
   "UiPrimitives": {
     "close": "Close"
@@ -2506,7 +2708,7 @@
     "lastMessage": " Last customer message: “{message}”"
   },
   "Metadata": {
-    "description": "Self-hostable CRM template for WhatsApp."
+    "description": "UrbanGrowlyst — WhatsApp CRM for growing your business."
   },
   "Currency": {
     "USD": "US Dollar",
@@ -2646,7 +2848,8 @@
         "admin": "admin",
         "agent": "agent",
         "viewer": "viewer"
-      }
+      },
+      "accountSuspended": "This workspace has been suspended"
     },
     "rateLimitExceeded": "Rate limit exceeded",
     "send": {
@@ -2979,7 +3182,7 @@
       "wabaIdDigits": "WhatsApp Business Account ID must contain only digits — copy it from Meta → WhatsApp → API Setup.",
       "pinDigits": "PIN must be exactly 6 digits.",
       "validateFailed": "Failed to validate configuration",
-      "numberLinkedElsewhere": "This WhatsApp phone number is already linked to another account on this instance. Each phone number can only be connected to one wacrm user.",
+      "numberLinkedElsewhere": "This WhatsApp phone number is already linked to another account on this instance. Each phone number can only be connected to one UrbanGrowlyst user.",
       "encryptFailed": "Failed to encrypt token. Check that ENCRYPTION_KEY is a valid 64-character hex string in your environment variables.",
       "updateFailed": "Failed to update configuration",
       "saveFailed": "Failed to save configuration",
@@ -3036,6 +3239,26 @@
       "submitFailed": "Failed to submit template.",
       "metaApiStatus": "Meta API error: {status}",
       "syncFailed": "Failed to sync templates"
+    },
+    "platform": {
+      "verifyFailed": "Could not verify platform access.",
+      "forbidden": "Platform admin access required.",
+      "accountsLoadFailed": "Failed to load client workspaces.",
+      "invalidAccount": "Workspace id must be a UUID.",
+      "invalidAction": "Unsupported workspace action.",
+      "cannotSuspendOwn": "You can't suspend the workspace you belong to.",
+      "nameMustBeString": "Workspace name must be a string.",
+      "nameEmpty": "Workspace name can't be empty.",
+      "nameTooLong": "Workspace name must be {max} characters or fewer.",
+      "accountUpdateFailed": "Failed to update the workspace.",
+      "accountNotFound": "Workspace not found.",
+      "adminsLoadFailed": "Failed to load platform admins.",
+      "invalidEmail": "Enter a valid email address.",
+      "adminsSaveFailed": "Failed to update platform admins.",
+      "adminUserNotFound": "No UrbanGrowlyst user was found with that email.",
+      "adminAlready": "That user is already a platform admin.",
+      "invalidUser": "User id must be a UUID.",
+      "cannotRemoveSelf": "You can't remove yourself as a platform admin."
     }
   }
 }
